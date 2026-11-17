@@ -4,7 +4,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShipIt Team Alpha — Engineering &amp; DevOps</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261117">
+    <style>
+        :root {
+            --bg: #FAF9F5;
+            --surface: #FFFFFF;
+            --well: #F3F1EC;
+            --ink: #111110;
+            --text-primary: #111110;
+            --text-secondary: #575653;
+            --text-muted: #8C8A84;
+            --border: #E6E4DD;
+            --border-strong: #D5D2C8;
+            --emerald: #059669;
+            --emerald-soft: #ECFDF5;
+            --emerald-border: #A7F3D0;
+            --cobalt: #2563EB;
+            --cobalt-soft: #EFF6FF;
+            --cobalt-border: #BFDBFE;
+            --shadow-sm: 0 1px 2px rgba(17, 17, 16, 0.04);
+            --shadow-md: 0 12px 32px -12px rgba(17, 17, 16, 0.08), 0 2px 6px -1px rgba(17, 17, 16, 0.04);
+            --shadow-lg: 0 20px 44px -16px rgba(17, 17, 16, 0.12), 0 4px 12px -2px rgba(17, 17, 16, 0.05);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#DCD9CE 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+        .topbar { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+        .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        .brand-lockup { display: flex; align-items: center; gap: 0.75rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.94rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-primary); text-decoration: none; }
+        .pulse-dot { width: 9px; height: 9px; border-radius: 9999px; background: var(--emerald); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); animation: pulse 2.2s infinite; flex-shrink: 0; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); } 70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); } 100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); } }
+        .topbar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+        .pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.36rem 0.85rem; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease; }
+        a.pill:hover { background: var(--well); border-color: var(--border-strong); color: var(--text-primary); transform: translateY(-1px); }
+        .pill-live { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+        a.pill-live:hover { background: #D1FAE5; border-color: var(--emerald); color: #047857; }
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 4.25rem; }
+        .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 0.75rem; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 2.25rem; align-items: stretch; padding-bottom: 2.75rem; border-bottom: 1px solid var(--border); margin-bottom: 3rem; }
+        @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
+        .hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
+        .hero-copy h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 5.2vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; color: var(--text-primary); margin-bottom: 1rem; }
+        .hero-sub { color: var(--text-secondary); font-size: 1.06rem; line-height: 1.65; max-width: 580px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+        .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.76rem 1.4rem; border-radius: 9999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+        .btn-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-primary { background: var(--text-primary); color: #FFFFFF; }
+        .btn-primary:hover { background: var(--cobalt); }
+        .btn-secondary { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
+        .btn-secondary:hover { background: var(--well); }
+        .hero-spec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem 1.65rem; box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between; }
+        .spec-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.9rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
+        .spec-title { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+        .spec-status { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: var(--emerald); background: var(--emerald-soft); border: 1px solid var(--emerald-border); padding: 0.2rem 0.6rem; border-radius: 9999px; }
+        .spec-rows { display: flex; flex-direction: column; gap: 0.7rem; }
+        .spec-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.65rem; border-bottom: 1px dashed var(--border); font-size: 0.86rem; }
+        .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .spec-key { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; flex-shrink: 0; }
+        .spec-val { font-weight: 600; color: var(--text-primary); text-align: right; }
+        .section-block { margin-bottom: 3.25rem; }
+        .section-block:last-child { margin-bottom: 0; }
+        .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.6rem; }
+        .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); }
+        .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+        @media (max-width: 780px) { .cards-grid { grid-template-columns: 1fr; } }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.85rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; position: relative; overflow: hidden; }
+        .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cobalt), var(--emerald)); opacity: 0; transition: opacity 0.22s ease; }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+        .card:hover::before { opacity: 1; }
+        .card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.35rem; }
+        .card-identity { display: flex; align-items: center; gap: 0.75rem; }
+        .avatar-monogram { width: 40px; height: 40px; border-radius: 11px; background: var(--ink); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; flex-shrink: 0; }
+        .card-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.3rem 0.75rem; border-radius: 9999px; background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+        .card-index { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); background: var(--well); border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 8px; }
+        .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.55rem; color: var(--text-primary); }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500; color: var(--text-secondary); background: var(--well); border: 1px solid var(--border); padding: 0.24rem 0.62rem; border-radius: 7px; }
+        .card-footer { padding-top: 1.15rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .card-file { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-muted); }
+        .btn { display: inline-flex; align-items: center; gap: 0.45rem; background-color: var(--text-primary); color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.58rem 1.18rem; border-radius: 9999px; transition: background-color 0.2s ease, transform 0.15s ease; }
+        .btn:hover { background-color: var(--cobalt); transform: translateY(-1px); }
+        .pipeline-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow-sm); }
+        .pipeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+        @media (max-width: 900px) { .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .pipeline-grid { grid-template-columns: 1fr; } }
+        .pipeline-step { background: var(--well); border: 1px solid var(--border); border-radius: 14px; padding: 1.15rem 1.2rem; }
+        .pipeline-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; margin-bottom: 0.45rem; }
+        .pipeline-step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem; }
+        .pipeline-step p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45; }
+        footer { border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.76); margin-top: auto; padding: 2rem 1.5rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        footer .motto { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+        footer .version { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); background: var(--well); padding: 0.32rem 0.8rem; border-radius: 9999px; border: 1px solid var(--border); }
+    </style>
 </head>
 <body>
     <nav class="topbar">
@@ -15,28 +123,59 @@
             </a>
             <div class="topbar-meta">
                 <span class="pill mono">shipit.muhammadjunaid.dev</span>
-                <a href="/live/status.html" class="pill pill-live mono">● LIVE STATUS</a>
+                <a href="/live/status.html" class="pill pill-live mono">&bull; LIVE STATUS</a>
                 <a href="/live/report.html" class="pill mono">TRAFFIC REPORT</a>
             </div>
         </div>
     </nav>
 
     <main>
-        <section class="hero">
-            <div>
-                <div class="kicker mono">01 / CONTINUOUS DELIVERY COLLECTIVE</div>
-                <h1>ShipIt Team Alpha</h1>
-                <p class="hero-sub">
-                    Four-engineer DevOps squad building, testing, automating, and operating resilient web infrastructure on Ubuntu, Nginx, and GitHub Actions.
-                </p>
+        <section class="hero-grid">
+            <div class="hero-copy">
+                <div>
+                    <div class="kicker mono">01 / CONTINUOUS DELIVERY COLLECTIVE</div>
+                    <h1>ShipIt Team Alpha</h1>
+                    <p class="hero-sub">
+                        Four-engineer DevOps squad building, testing, automating, and operating resilient web infrastructure on Ubuntu Linux, Nginx TLS, and GitHub Actions.
+                    </p>
+                </div>
+                <div class="hero-actions">
+                    <a href="/live/status.html" class="btn-pill btn-secondary">Server Telemetry</a>
+                    <a href="/live/report.html" class="btn-pill btn-primary">Traffic Analytics &rarr;</a>
+                </div>
             </div>
-            <div class="hero-actions">
-                <a href="/live/status.html" class="btn-pill btn-secondary">Server Telemetry</a>
-                <a href="/live/report.html" class="btn-pill btn-primary">Traffic Analytics &rarr;</a>
-            </div>
+
+            <aside class="hero-spec-card" aria-label="Infrastructure specification">
+                <div class="spec-header">
+                    <span class="spec-title">INFRASTRUCTURE MATRIX</span>
+                    <span class="spec-status">&bull; OPERATIONAL</span>
+                </div>
+                <div class="spec-rows">
+                    <div class="spec-row">
+                        <span class="spec-key">Live Domain</span>
+                        <span class="spec-val mono">shipit.muhammadjunaid.dev</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">Runtime</span>
+                        <span class="spec-val">Ubuntu Linux &bull; Nginx TLS</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">CI/CD</span>
+                        <span class="spec-val">GitHub Actions Pipeline</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">Observability</span>
+                        <span class="spec-val">Cron Telemetry + Slack Alerts</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">Jira Key</span>
+                        <span class="spec-val mono">ALP (4 Active Engineers)</span>
+                    </div>
+                </div>
+            </aside>
         </section>
 
-        <section>
+        <section class="section-block">
             <div class="section-header">
                 <div>
                     <div class="kicker mono" style="margin-bottom: 0.35rem;">02 / TEAM ROSTER</div>
@@ -50,11 +189,20 @@
                 <article class="card">
                     <div>
                         <div class="card-head">
-                            <span class="card-badge">Team Lead</span>
+                            <div class="card-identity">
+                                <span class="avatar-monogram">MJ</span>
+                                <span class="card-badge">Team Lead</span>
+                            </div>
                             <span class="card-index">01</span>
                         </div>
                         <h3>Muhammad Junaid</h3>
-                        <p>Leads the Jira board, Git repository governance, pull request reviews and merges, and cross-phase sprint execution.</p>
+                        <p>Leads Jira sprint governance, Git branch architecture, pull request code review gatekeeping, conflict resolution, and live incident command.</p>
+                        <div class="tag-list">
+                            <span class="tag">Jira ALP</span>
+                            <span class="tag">Git Governance</span>
+                            <span class="tag">Code Review</span>
+                            <span class="tag">Incident Lead</span>
+                        </div>
                     </div>
                     <div class="card-footer">
                         <span class="card-file">members/junaid.html</span>
@@ -66,11 +214,20 @@
                 <article class="card">
                     <div>
                         <div class="card-head">
-                            <span class="card-badge">Pipeline Manager</span>
+                            <div class="card-identity">
+                                <span class="avatar-monogram">MA</span>
+                                <span class="card-badge">Pipeline Manager</span>
+                            </div>
                             <span class="card-index">02</span>
                         </div>
                         <h3>Maaz Ahmad</h3>
-                        <p>Architects GitHub Actions CI/CD workflows, automated EC2 deployments, one-click rollbacks, and Slack alert integrations.</p>
+                        <p>Architects GitHub Actions CI/CD orchestration, zero-downtime EC2 SSH deployments, one-click release rollbacks, and Slack webhook alerts.</p>
+                        <div class="tag-list">
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">CI/CD Deploy</span>
+                            <span class="tag">Rollback Automation</span>
+                            <span class="tag">Slack Alerts</span>
+                        </div>
                     </div>
                     <div class="card-footer">
                         <span class="card-file">members/MaazAhmad.html</span>
@@ -82,11 +239,20 @@
                 <article class="card">
                     <div>
                         <div class="card-head">
-                            <span class="card-badge">Server Admin</span>
+                            <div class="card-identity">
+                                <span class="avatar-monogram">EH</span>
+                                <span class="card-badge">Server Admin</span>
+                            </div>
                             <span class="card-index">03</span>
                         </div>
                         <h3>Emaan Humayun</h3>
-                        <p>Administers the Ubuntu cloud VM, Linux groups and permissions, Nginx TLS routing, deploy SSH keys, and traffic analytics.</p>
+                        <p>Administers the Ubuntu cloud VM, Linux user and group permissions, Nginx reverse proxy &amp; TLS termination, and Nginx access traffic analytics.</p>
+                        <div class="tag-list">
+                            <span class="tag">Ubuntu VM</span>
+                            <span class="tag">Nginx &amp; TLS</span>
+                            <span class="tag">SSH Hardening</span>
+                            <span class="tag">Traffic Analytics</span>
+                        </div>
                     </div>
                     <div class="card-footer">
                         <span class="card-file">members/Emaan.html</span>
@@ -98,17 +264,61 @@
                 <article class="card">
                     <div>
                         <div class="card-head">
-                            <span class="card-badge">Scripter</span>
+                            <div class="card-identity">
+                                <span class="avatar-monogram">AA</span>
+                                <span class="card-badge">Scripter</span>
+                            </div>
                             <span class="card-index">04</span>
                         </div>
                         <h3>Adnan Afridi</h3>
-                        <p>Develops automated Bash validation gates, live server telemetry generation, and cron-driven observability scripts.</p>
+                        <p>Develops automated Bash pre-merge validation gates, real-time server telemetry generation, and cron-driven observability pipelines.</p>
+                        <div class="tag-list">
+                            <span class="tag">Bash Automation</span>
+                            <span class="tag">CI Validation</span>
+                            <span class="tag">Server Telemetry</span>
+                            <span class="tag">Cron Scheduling</span>
+                        </div>
                     </div>
                     <div class="card-footer">
                         <span class="card-file">members/adnan.html</span>
                         <a href="members/adnan.html" class="btn">View Profile &rarr;</a>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-header">
+                <div>
+                    <div class="kicker mono" style="margin-bottom: 0.35rem;">03 / DELIVERY ARCHITECTURE</div>
+                    <h2>Automated Build &amp; Release Pipeline</h2>
+                </div>
+                <span class="pill mono">END-TO-END WORKFLOW</span>
+            </div>
+
+            <div class="pipeline-strip">
+                <div class="pipeline-grid">
+                    <div class="pipeline-step">
+                        <div class="pipeline-num">01 // PLAN &amp; BRANCH</div>
+                        <h3>Jira ALP &amp; Feature PR</h3>
+                        <p>Tasks scoped on Jira Kanban board and developed on isolated feature branches with peer review.</p>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-num">02 // AUTOMATED CI GATE</div>
+                        <h3>check-site.sh</h3>
+                        <p>Every pull request runs HTML title verification, broken internal link checks, and size budgets.</p>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-num">03 // ZERO-TOUCH RELEASE</div>
+                        <h3>deploy.yml</h3>
+                        <p>Merges to main sync cleanly over SSH to EC2, verify HTTP 200 health, and notify #alpha-alerts.</p>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-num">04 // LIVE TELEMETRY</div>
+                        <h3>status.sh &amp; report.html</h3>
+                        <p>Scheduled server crontabs regenerate system metrics every minute and traffic analytics every 5 minutes.</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
