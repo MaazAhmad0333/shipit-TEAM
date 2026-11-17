@@ -7,51 +7,69 @@
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <header>
-        <h1>ShipIt Team</h1>
-        <p>Continuous Deployment &amp; DevOps Sprint</p>
-    </header>
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand-lockup">
+                <span class="pulse-dot"></span>
+                <span>SHIPIT // TEAM ALPHA</span>
+            </a>
+            <div class="topbar-meta">
+                <span class="pill mono">MEMBER // 01</span>
+                <a href="../index.html" class="pill mono">&larr; TEAM ROSTER</a>
+                <a href="/live/status.html" class="pill pill-live mono">● LIVE STATUS</a>
+            </div>
+        </div>
+    </nav>
 
     <main>
-        <div class="profile-card">
+        <article class="profile-card">
             <div class="profile-header">
-                <h2>Muhammad Junaid</h2>
+                <div>
+                    <div class="kicker mono">TEAM PROFILE // 01</div>
+                    <h1>Muhammad Junaid</h1>
+                </div>
                 <div class="profile-role">Team Lead</div>
             </div>
 
-            <div class="profile-section">
-                <h3>About Me</h3>
+            <div class="profile-section profile-section-full">
+                <h2>About Me</h2>
                 <p>Hello! I am Muhammad Junaid, the Team Lead for our ShipIt sprint team. I oversee the team's project planning, sprint coordination, and ensure every task is smoothly integrated and deployed.</p>
             </div>
 
-            <div class="profile-section">
-                <h3>Role &amp; Responsibilities</h3>
-                <ul>
-                    <li>Manage and track tasks on the Jira Kanban board (ALP project)</li>
-                    <li>Oversee the Git repository and coordinate branch workflows</li>
-                    <li>Review and merge team pull requests</li>
-                    <li>Time management across all sprint phases</li>
-                </ul>
-            </div>
+            <div class="profile-grid">
+                <div class="profile-section">
+                    <h3>Role &amp; Responsibilities</h3>
+                    <ul>
+                        <li>Manage and track tasks on the Jira Kanban board (ALP project)</li>
+                        <li>Oversee the Git repository and coordinate branch workflows</li>
+                        <li>Review and merge team pull requests</li>
+                        <li>Time management across all sprint phases</li>
+                    </ul>
+                </div>
 
-            <div class="profile-section">
-                <h3>Current Sprint Tasks</h3>
-                <ul>
-                    <li>Phase 0: Team Setup &amp; Jira Board</li>
-                    <li>Phase 1: Task A3 - Personal page and homepage card integration</li>
-                    <li>Phase 1: Task A4 - Planned merge conflict resolution</li>
-                </ul>
+                <div class="profile-section">
+                    <h3>Current Sprint Tasks</h3>
+                    <ul>
+                        <li>Phase 0: Team Setup &amp; Jira Board</li>
+                        <li>Phase 1: Task A3 - Personal page and homepage card integration</li>
+                        <li>Phase 1: Task A4 - Planned merge conflict resolution</li>
+                        <li>Phase 3 &amp; 4: Observability &amp; Incident triage lead</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="nav-back">
-                <a href="../index.html" class="btn btn-secondary">&larr; Back to Team</a>
+                <a href="../index.html" class="btn btn-secondary-outline">&larr; Back to Team Roster</a>
+                <a href="/live/status.html" class="btn">View Server Telemetry &rarr;</a>
             </div>
-        </div>
+        </article>
     </main>
 
     <footer>
-        <p class="motto">Together we ship, together we soar.</p>
-        <p class="version">__VERSION__</p>
+        <div class="footer-inner">
+            <p class="motto">Together we ship, together we soar.</p>
+            <p class="version">__VERSION__</p>
+        </div>
     </footer>
 </body>
 </html>

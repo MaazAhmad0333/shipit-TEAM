@@ -1,12 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --bg-color: #f8fafc;
-    --card-bg: #ffffff;
-    --text-color: #1e293b;
-    --muted-color: #64748b;
-    --border-color: #e2e8f0;
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --bg: #FAF9F5;
+    --surface: #FFFFFF;
+    --well: #F3F1EC;
+    --text-primary: #111110;
+    --text-secondary: #575653;
+    --text-muted: #8C8A84;
+    --border: #E6E4DD;
+    --border-strong: #D5D2C8;
+    --emerald: #059669;
+    --emerald-soft: #ECFDF5;
+    --emerald-border: #A7F3D0;
+    --cobalt: #2563EB;
+    --cobalt-soft: #EFF6FF;
+    --cobalt-border: #BFDBFE;
+    --shadow-sm: 0 1px 2px rgba(17, 17, 16, 0.04);
+    --shadow-md: 0 12px 32px -12px rgba(17, 17, 16, 0.08), 0 2px 6px -1px rgba(17, 17, 16, 0.04);
 }
 
 * {
@@ -16,190 +26,496 @@
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(#DCD9CE 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-primary);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-header {
-    background: #0f172a;
-    color: #ffffff;
-    padding: 2.5rem 1rem;
-    text-align: center;
+.mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
 }
 
-header h1 {
-    font-size: 2.25rem;
+/* Sticky Blurred Topbar */
+.topbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
 }
 
-header p {
-    color: #94a3b8;
-    font-size: 1.1rem;
+.pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: var(--emerald);
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4);
+    animation: pulse 2.2s infinite;
 }
 
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+.topbar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+a.pill:hover {
+    background: var(--well);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.pill-live {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border-color: var(--emerald-border);
+}
+
+a.pill-live:hover {
+    background: #D1FAE5;
+    border-color: var(--emerald);
+    color: #047857;
+}
+
+/* Main Container */
 main {
     flex: 1;
-    max-width: 1100px;
+    max-width: 1180px;
     width: 100%;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
+    margin: 0 auto;
+    padding: 3.25rem 1.5rem 4rem;
 }
 
-.intro {
-    text-align: center;
-    margin-bottom: 2.5rem;
+/* Editorial Hero */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.75rem;
 }
 
-.intro h2 {
-    font-size: 1.75rem;
-    margin-bottom: 0.5rem;
+.kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin-bottom: 0.85rem;
 }
 
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.25rem, 5vw, 3.65rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    color: var(--text-primary);
+    margin-bottom: 0.85rem;
+}
+
+.hero-sub {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    max-width: 600px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.3rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+    background: var(--text-primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: #272725;
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+    background: var(--well);
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+/* Indexed Bento Team Grid */
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+}
+
+@media (max-width: 760px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.75rem 1.85rem;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.35rem;
 }
 
 .card-badge {
     display: inline-block;
-    align-self: flex-start;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
     text-transform: uppercase;
-    padding: 0.25rem 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.75rem;
     border-radius: 9999px;
-    background: #dbeafe;
-    color: var(--primary-color);
-    margin-bottom: 0.75rem;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+    border: 1px solid var(--cobalt-border);
+}
+
+.card-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--well);
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
 }
 
 .card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
 }
 
 .card p {
-    color: var(--muted-color);
-    font-size: 0.95rem;
-    margin-bottom: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    margin-bottom: 1.65rem;
     flex-grow: 1;
 }
 
+.card-footer {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.card-file {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
 .btn {
-    display: inline-block;
-    text-align: center;
-    background-color: var(--primary-color);
-    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: var(--text-primary);
+    color: #FFFFFF;
     text-decoration: none;
-    font-weight: 500;
-    padding: 0.6rem 1.2rem;
-    border-radius: 0.5rem;
-    transition: background-color 0.2s ease;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.58rem 1.15rem;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn:hover {
-    background-color: var(--primary-hover);
+    background-color: var(--cobalt);
+    transform: translateY(-1px);
 }
 
-.btn-secondary {
-    background-color: #64748b;
+.btn-secondary-outline {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
 }
 
-.btn-secondary:hover {
-    background-color: #475569;
+.btn-secondary-outline:hover {
+    background-color: var(--well);
+    color: var(--text-primary);
 }
 
+/* Editorial Member Profile */
 .profile-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
     padding: 2.5rem;
-    box-shadow: var(--shadow);
-    max-width: 700px;
+    box-shadow: var(--shadow-sm);
+    max-width: 900px;
     margin: 0 auto;
 }
 
-.profile-header {
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
+@media (max-width: 640px) {
+    .profile-card {
+        padding: 1.5rem;
+    }
 }
 
-.profile-header h2 {
-    font-size: 2rem;
-    margin-bottom: 0.25rem;
+.profile-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.profile-header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.08;
+    margin-bottom: 0.5rem;
 }
 
 .profile-role {
-    font-size: 1.1rem;
-    color: var(--primary-color);
-    font-weight: 600;
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.32rem 0.85rem;
+    border-radius: 9999px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+    border: 1px solid var(--cobalt-border);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 720px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .profile-section {
-    margin-bottom: 1.5rem;
+    background: var(--well);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
 }
 
+.profile-section-full {
+    margin-bottom: 1.25rem;
+}
+
+.profile-section h2,
 .profile-section h3 {
-    font-size: 1.15rem;
-    margin-bottom: 0.5rem;
-    color: #0f172a;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    color: var(--text-primary);
+}
+
+.profile-section p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
 }
 
 .profile-section ul {
-    list-style-position: inside;
-    color: var(--text-color);
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
 }
 
 .profile-section li {
-    margin-bottom: 0.4rem;
+    position: relative;
+    padding-left: 1.15rem;
+    margin-bottom: 0.45rem;
+}
+
+.profile-section li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--cobalt);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
 }
 
 .nav-back {
     margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
 }
 
+/* Architectural Footer */
 footer {
-    background: #0f172a;
-    color: #94a3b8;
-    text-align: center;
-    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
     margin-top: auto;
-    font-size: 0.9rem;
+    padding: 2rem 1.5rem;
+}
+
+.footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
 }
 
 footer .motto {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #f1f5f9;
-    margin-bottom: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
 }
 
 footer .version {
-    font-family: monospace;
-    font-size: 0.85rem;
-    color: #64748b;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--well);
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
 }

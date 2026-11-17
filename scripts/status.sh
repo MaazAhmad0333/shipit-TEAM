@@ -148,7 +148,7 @@ if [ "$CURRENT_STATE" != "$PREV_STATE" ]; then
     fi
 fi
 
-# 4. Generate Light-Mode Awwwards Editorial status.html
+# 4. Generate status.html
 cat <<EOF > "$STATUS_FILE"
 <!DOCTYPE html>
 <html lang="en">
