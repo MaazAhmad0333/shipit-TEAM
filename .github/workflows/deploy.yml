@@ -1,4 +1,3 @@
-
 name: Deploy HTML Website
 
 on:
@@ -17,12 +16,15 @@ jobs:
     steps:
       - name: Deploy to EC2 via SSH
         uses: appleboy/ssh-action@v1.0.3
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL || secrets.SLACK_WEBHOOK }}
         with:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
           fingerprint: ${{ secrets.VM_HOST_FINGERPRINT }}
           port: 22
+          envs: SLACK_WEBHOOK
           script: |
             set -e
 
@@ -32,6 +34,22 @@ jobs:
 
             git fetch origin main
             git reset --hard origin/main
+
+            # Record deployment entry in deploys.log (Task A9)
+            NOW=$(TZ=UTC date '+%Y-%m-%d %H:%M:%S UTC')
+            COMMIT=$(git rev-parse --short HEAD)
+            AUTHOR=$(git log -1 --format='%an')
+            MSG=$(git log -1 --format='%s')
+            echo "$NOW | $COMMIT | $AUTHOR | $MSG" >> deploys.log
+            if [ -d "/var/www/TEAM" ] && ( [ -w "/var/www/TEAM/deploys.log" ] || [ -w "/var/www/TEAM" ] ); then
+              echo "$NOW | $COMMIT | $AUTHOR | $MSG" >> /var/www/TEAM/deploys.log 2>/dev/null || true
+            fi
+
+            # Store webhook securely for status.sh warning alerts (Task A11 stretch)
+            if [ -n "$SLACK_WEBHOOK" ]; then
+              echo "$SLACK_WEBHOOK" > /var/www/shipit-TEAM/.slack_webhook 2>/dev/null || true
+              chmod 600 /var/www/shipit-TEAM/.slack_webhook 2>/dev/null || true
+            fi
 
             bash scripts/status.sh || true
             bash scripts/traffic-report.sh || true
@@ -53,7 +71,7 @@ jobs:
             exit 1
           fi
 
-      - name: Notify Slack (#team-alerts)
+      - name: Notify Slack (#alpha-alerts)
         if: always()
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL || secrets.SLACK_WEBHOOK }}
@@ -89,4 +107,3 @@ jobs:
           except Exception as exc:
               print("Slack notification warning:", exc)
           EOF
-
