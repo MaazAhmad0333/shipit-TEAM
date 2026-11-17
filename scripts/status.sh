@@ -131,6 +131,12 @@ PREV_STATE=$(cat "$STATE_FILE" 2>/dev/null || echo "OK")
 if [ "$CURRENT_STATE" != "$PREV_STATE" ]; then
     echo "$CURRENT_STATE" > "$STATE_FILE"
     WEBHOOK_FILE="/home/deploy/.slack_webhook"
+    if [ ! -f "$WEBHOOK_FILE" ] && [ -f "$REPO_DIR/.slack_webhook" ]; then
+        WEBHOOK_FILE="$REPO_DIR/.slack_webhook"
+    fi
+    if [ ! -f "$WEBHOOK_FILE" ] && [ -f "$TEAM_DIR/.slack_webhook" ]; then
+        WEBHOOK_FILE="$TEAM_DIR/.slack_webhook"
+    fi
     if [ -f "$WEBHOOK_FILE" ]; then
         WEBHOOK_URL=$(cat "$WEBHOOK_FILE")
         if [ -n "$WEBHOOK_URL" ]; then

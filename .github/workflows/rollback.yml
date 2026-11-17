@@ -1,0 +1,75 @@
+name: Rollback Website
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Rollback on EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          fingerprint: ${{ secrets.VM_HOST_FINGERPRINT }}
+          port: 22
+          script: |
+            set -e
+            echo "Starting rollback execution..."
+            cd /var/www/shipit-TEAM
+            bash scripts/rollback.sh
+
+      - name: Verify Live Website
+        env:
+          APP_DOMAIN: ${{ secrets.APP_DOMAIN }}
+        run: |
+          set -e
+          RESPONSE=$(curl -sS -L -f "https://${APP_DOMAIN}/")
+          if [ -n "$RESPONSE" ]; then
+            echo "Website is responding successfully after rollback!"
+          else
+            echo "Website deployment verification failed after rollback!"
+            exit 1
+          fi
+
+      - name: Notify Slack (#alpha-alerts)
+        if: always()
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL || secrets.SLACK_WEBHOOK }}
+          JOB_STATUS: ${{ job.status }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK" ]; then
+            echo "No Slack webhook secret configured; skipping notification."
+            exit 0
+          fi
+          python3 - << 'EOF'
+          import json, os, urllib.request
+          status = os.environ["JOB_STATUS"]
+          color = "#059669" if status == "success" else "#DC2626"
+          icon = "⏪" if status == "success" else "🚨"
+          actor = os.environ["ACTOR"]
+          run_url = os.environ["RUN_URL"]
+          msg = (
+              f"{icon} *Rollback {status.upper()}*: triggered by @{actor} "
+              f"(<{run_url}|View Workflow Run>)"
+          )
+          payload = json.dumps({"attachments": [{"color": color, "text": msg}]}).encode()
+          req = urllib.request.Request(
+              os.environ["SLACK_WEBHOOK"],
+              data=payload,
+              headers={"Content-Type": "application/json"},
+          )
+          try:
+              urllib.request.urlopen(req, timeout=10)
+          except Exception as exc:
+              print("Slack notification warning:", exc)
+          EOF
