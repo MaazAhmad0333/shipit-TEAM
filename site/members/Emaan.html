@@ -4,7 +4,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emaan Humayun - Server Admin</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20261117">
+    <style>
+        :root {
+            --bg: #FAF9F5;
+            --surface: #FFFFFF;
+            --well: #F3F1EC;
+            --ink: #111110;
+            --text-primary: #111110;
+            --text-secondary: #575653;
+            --text-muted: #8C8A84;
+            --border: #E6E4DD;
+            --border-strong: #D5D2C8;
+            --emerald: #059669;
+            --emerald-soft: #ECFDF5;
+            --emerald-border: #A7F3D0;
+            --cobalt: #2563EB;
+            --cobalt-soft: #EFF6FF;
+            --cobalt-border: #BFDBFE;
+            --shadow-sm: 0 1px 2px rgba(17, 17, 16, 0.04);
+            --shadow-md: 0 12px 32px -12px rgba(17, 17, 16, 0.08), 0 2px 6px -1px rgba(17, 17, 16, 0.04);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#DCD9CE 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+        .topbar { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+        .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        .brand-lockup { display: flex; align-items: center; gap: 0.75rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.94rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-primary); text-decoration: none; }
+        .pulse-dot { width: 9px; height: 9px; border-radius: 9999px; background: var(--emerald); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); animation: pulse 2.2s infinite; flex-shrink: 0; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); } 70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); } 100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); } }
+        .topbar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+        .pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.36rem 0.85rem; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease; }
+        a.pill:hover { background: var(--well); border-color: var(--border-strong); color: var(--text-primary); transform: translateY(-1px); }
+        .pill-live { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+        a.pill-live:hover { background: #D1FAE5; border-color: var(--emerald); color: #047857; }
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 4.25rem; }
+        .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 0.65rem; }
+        .dossier-shell { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.6rem; }
+        .dossier-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 2.25rem; box-shadow: var(--shadow-md); }
+        @media (max-width: 640px) { .dossier-hero { padding: 1.5rem; } }
+        .dossier-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.5rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+        .dossier-identity { display: flex; align-items: flex-start; gap: 1.25rem; }
+        @media (max-width: 560px) { .dossier-identity { flex-direction: column; gap: 0.9rem; } }
+        .dossier-monogram { width: 64px; height: 64px; border-radius: 16px; background: var(--ink); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; letter-spacing: 0.03em; flex-shrink: 0; box-shadow: var(--shadow-sm); }
+        .dossier-top h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; color: var(--text-primary); margin-bottom: 0.6rem; }
+        .dossier-lead { color: var(--text-secondary); font-size: 1rem; max-width: 620px; line-height: 1.6; }
+        .dossier-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .profile-role { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.85rem; border-radius: 9999px; background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+        .dossier-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+        @media (max-width: 780px) { .dossier-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .dossier-meta-item { background: var(--well); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; }
+        .meta-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .meta-value { font-family: 'Space Grotesk', sans-serif; font-size: 0.96rem; font-weight: 700; color: var(--text-primary); }
+        .bento-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+        @media (max-width: 740px) { .bento-grid { grid-template-columns: 1fr; } }
+        .bento-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.65rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; }
+        .bento-card h2, .bento-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.85rem; }
+        .bento-card p { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.6; margin-bottom: 1rem; }
+        .bento-card ul { list-style: none; color: var(--text-secondary); font-size: 0.93rem; }
+        .bento-card li { position: relative; padding-left: 1.2rem; margin-bottom: 0.55rem; }
+        .bento-card li:last-child { margin-bottom: 0; }
+        .bento-card li::before { content: "→"; position: absolute; left: 0; color: var(--cobalt); font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500; color: var(--text-secondary); background: var(--well); border: 1px solid var(--border); padding: 0.26rem 0.65rem; border-radius: 7px; }
+        .terminal-box { background: #171715; color: #F4F3EE; border-radius: 14px; padding: 1.1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; line-height: 1.6; overflow-x: auto; border: 1px solid #2C2C28; }
+        .terminal-prompt { color: #34D399; user-select: none; }
+        .terminal-comment { color: #9CA3AF; }
+        .roster-switcher { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.35rem 1.5rem; box-shadow: var(--shadow-sm); }
+        .switcher-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+        .switcher-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+        @media (max-width: 780px) { .switcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 480px) { .switcher-grid { grid-template-columns: 1fr; } }
+        .switcher-item { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.8rem 0.95rem; border-radius: 12px; border: 1px solid var(--border); background: var(--well); text-decoration: none; transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease; }
+        .switcher-item:hover { border-color: var(--border-strong); background: var(--surface); transform: translateY(-2px); }
+        .switcher-item.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+        .switcher-role { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cobalt); }
+        .switcher-item.active .switcher-role { color: #93C5FD; }
+        .switcher-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+        .switcher-item.active .switcher-name { color: #FFFFFF; }
+        .nav-back { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.25rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.45rem; background-color: var(--text-primary); color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.62rem 1.25rem; border-radius: 9999px; transition: background-color 0.2s ease, transform 0.15s ease; }
+        .btn:hover { background-color: var(--cobalt); transform: translateY(-1px); }
+        .btn-secondary-outline { background-color: var(--surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
+        .btn-secondary-outline:hover { background-color: var(--well); color: var(--text-primary); }
+        footer { border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.76); margin-top: auto; padding: 2rem 1.5rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        footer .motto { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+        footer .version { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); background: var(--well); padding: 0.32rem 0.8rem; border-radius: 9999px; border: 1px solid var(--border); }
+    </style>
 </head>
 <body>
     <nav class="topbar">
@@ -14,55 +116,141 @@
                 <span>SHIPIT // TEAM ALPHA</span>
             </a>
             <div class="topbar-meta">
-                <span class="pill mono">MEMBER // 03</span>
+                <span class="pill mono">DOSSIER // 03</span>
                 <a href="../index.html" class="pill mono">&larr; TEAM ROSTER</a>
-                <a href="/live/status.html" class="pill pill-live mono">● LIVE STATUS</a>
+                <a href="/live/status.html" class="pill pill-live mono">&bull; LIVE STATUS</a>
+                <a href="/live/report.html" class="pill mono">TRAFFIC REPORT</a>
             </div>
         </div>
     </nav>
 
     <main>
-        <article class="profile-card">
-            <div class="profile-header">
-                <div>
-                    <div class="kicker mono">TEAM PROFILE // 03</div>
-                    <h1>Emaan Humayun</h1>
-                </div>
-                <div class="profile-role">Server Admin</div>
-            </div>
-
-            <div class="profile-section profile-section-full">
-                <h2>About Me</h2>
-                <p>Hello! I am Emaan Humayun, the Server Admin for Team Alpha. I manage our cloud Ubuntu VM infrastructure, Nginx web server, Linux user permissions, and deployment access.</p>
-            </div>
-
-            <div class="profile-grid">
-                <div class="profile-section">
-                    <h3>Infrastructure Focus</h3>
-                    <ul>
-                        <li>Ubuntu Linux users, groups &amp; permissions</li>
-                        <li>Nginx virtual hosts &amp; TLS termination</li>
-                        <li>SSH key authentication &amp; firewall hardening</li>
-                        <li>Access log analysis &amp; diagnostics</li>
-                    </ul>
+        <div class="dossier-shell">
+            <section class="dossier-hero">
+                <div class="dossier-top">
+                    <div class="dossier-identity">
+                        <div class="dossier-monogram">EH</div>
+                        <div>
+                            <div class="kicker mono">ENGINEER PROFILE // 03</div>
+                            <h1>Emaan Humayun</h1>
+                            <p class="dossier-lead">
+                                Administers Team Alpha's Ubuntu cloud virtual machine, Linux user and group permissions, Nginx virtual hosts with Let's Encrypt TLS, and traffic log analytics.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="dossier-badges">
+                        <span class="profile-role">Server Admin</span>
+                        <span class="pill pill-live mono">&bull; ACTIVE</span>
+                    </div>
                 </div>
 
-                <div class="profile-section">
-                    <h3>Key Responsibilities</h3>
-                    <ul>
-                        <li>Configure and secure the team server &amp; firewall (Task A1)</li>
-                        <li>Nginx reverse proxy for shipit.muhammadjunaid.dev</li>
-                        <li>Setup deploy user SSH key pair for GitHub Actions (Task A7)</li>
-                        <li>Develop traffic analytics report script (Task A12)</li>
-                    </ul>
+                <div class="dossier-meta-grid">
+                    <div class="dossier-meta-item">
+                        <div class="meta-label">Primary Role</div>
+                        <div class="meta-value">Server Admin</div>
+                    </div>
+                    <div class="dossier-meta-item">
+                        <div class="meta-label">Ownership Scope</div>
+                        <div class="meta-value">Ubuntu VM &amp; Nginx TLS</div>
+                    </div>
+                    <div class="dossier-meta-item">
+                        <div class="meta-label">Host IP</div>
+                        <div class="meta-value mono">3.26.147.113</div>
+                    </div>
+                    <div class="dossier-meta-item">
+                        <div class="meta-label">Access Logs</div>
+                        <div class="meta-value mono">TEAM.access.log</div>
+                    </div>
                 </div>
-            </div>
+            </section>
+
+            <section class="bento-grid">
+                <article class="bento-card">
+                    <div>
+                        <div class="kicker mono">01 / INFRASTRUCTURE FOCUS</div>
+                        <h2>Core Responsibilities</h2>
+                        <ul>
+                            <li>Provision and harden Ubuntu cloud host firewall (ports 22, 80, 443)</li>
+                            <li>Configure Nginx virtual hosts, SSL certificates, and /live/ routes</li>
+                            <li>Manage Linux user accounts, shared deploy groups, and SSH keys</li>
+                            <li>Aggregate and parse Nginx access logs into real-time traffic analytics</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="bento-card">
+                    <div>
+                        <div class="kicker mono">02 / SHIPPED DELIVERABLES</div>
+                        <h3>Sprint Execution Highlights</h3>
+                        <ul>
+                            <li>A1: Configured server runtime, Nginx routing, and web root permissions</li>
+                            <li>A7: Provisioned dedicated SSH key access for GitHub Actions deployments</li>
+                            <li>A12: Built traffic-report.sh parsing top pages, client IPs, and 404 paths</li>
+                            <li>TLS: Installed Certbot SSL for HTTPS on shipit.muhammadjunaid.dev</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="bento-card">
+                    <div>
+                        <div class="kicker mono">03 / TOOLING &amp; CAPABILITIES</div>
+                        <h3>Engineering Stack</h3>
+                        <p>Combines Linux system security, Nginx reverse proxy configuration, and stream log parsing to keep production fast and observable.</p>
+                        <div class="tag-list">
+                            <span class="tag">Ubuntu Linux</span>
+                            <span class="tag">Nginx &amp; Certbot</span>
+                            <span class="tag">UFW Firewall</span>
+                            <span class="tag">SSH Hardening</span>
+                            <span class="tag">AWK / Log Parsing</span>
+                            <span class="tag">Traffic Analytics</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bento-card">
+                    <div>
+                        <div class="kicker mono">04 / SERVER VERIFICATION</div>
+                        <h3>Nginx &amp; Traffic Inspection</h3>
+                        <div class="terminal-box">
+                            <div><span class="terminal-comment"># Validate Nginx config &amp; regenerate access analytics</span></div>
+                            <div><span class="terminal-prompt">$ </span>nginx -t &amp;&amp; systemctl is-active nginx</div>
+                            <div><span class="terminal-prompt">$ </span>bash scripts/traffic-report.sh</div>
+                            <div>Generated /live/report.html <span class="terminal-comment"># Excludes /live/ noise</span></div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="roster-switcher" aria-label="Team profile switcher">
+                <div class="switcher-header">
+                    <span class="kicker mono" style="margin-bottom: 0;">05 / TEAM DIRECTORY</span>
+                    <span class="pill mono">4 ENGINEERS</span>
+                </div>
+                <div class="switcher-grid">
+                    <a href="junaid.html" class="switcher-item">
+                        <span class="switcher-role">01 &bull; Team Lead</span>
+                        <span class="switcher-name">Muhammad Junaid</span>
+                    </a>
+                    <a href="MaazAhmad.html" class="switcher-item">
+                        <span class="switcher-role">02 &bull; Pipeline Manager</span>
+                        <span class="switcher-name">Maaz Ahmad</span>
+                    </a>
+                    <a href="Emaan.html" class="switcher-item active">
+                        <span class="switcher-role">03 &bull; Server Admin</span>
+                        <span class="switcher-name">Emaan Humayun</span>
+                    </a>
+                    <a href="adnan.html" class="switcher-item">
+                        <span class="switcher-role">04 &bull; Scripter</span>
+                        <span class="switcher-name">Adnan Afridi</span>
+                    </a>
+                </div>
+            </section>
 
             <div class="nav-back">
                 <a href="../index.html" class="btn btn-secondary-outline">&larr; Back to Team Roster</a>
                 <a href="/live/report.html" class="btn">View Traffic Report &rarr;</a>
             </div>
-        </article>
+        </div>
     </main>
 
     <footer>
