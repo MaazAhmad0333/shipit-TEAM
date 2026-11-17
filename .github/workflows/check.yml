@@ -14,3 +14,46 @@ jobs:
 
       - name: Check title, internal links and size
         run: bash scripts/check-site.sh site
+
+      - name: Notify Slack on Pull Request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL || secrets.SLACK_WEBHOOK }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUM: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.head_ref }}
+          ACTOR: ${{ github.actor }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK" ]; then
+            echo "No Slack webhook secret configured; skipping notification."
+            exit 0
+          fi
+          python3 - << 'EOF'
+          import json, os, urllib.request
+          status = os.environ["JOB_STATUS"]
+          color = "#059669" if status == "success" else "#DC2626"
+          icon = "✅" if status == "success" else "❌"
+          pr_num = os.environ["PR_NUM"]
+          pr_title = os.environ["PR_TITLE"]
+          head_ref = os.environ["HEAD_REF"]
+          actor = os.environ["ACTOR"]
+          pr_url = os.environ["PR_URL"]
+          msg = (
+              f"{icon} *Pull Request #{pr_num} Check {status.upper()}*\n"
+              f"• *Title:* {pr_title}\n"
+              f"• *Branch:* `{head_ref}` by @{actor}\n"
+              f"• *PR:* <{pr_url}|View Pull Request>"
+          )
+          payload = json.dumps({"attachments": [{"color": color, "text": msg}]}).encode()
+          req = urllib.request.Request(
+              os.environ["SLACK_WEBHOOK"],
+              data=payload,
+              headers={"Content-Type": "application/json"},
+          )
+          try:
+              urllib.request.urlopen(req, timeout=10)
+          except Exception as exc:
+              print("Slack notification warning:", exc)
+          EOF

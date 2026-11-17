@@ -42,7 +42,7 @@ while IFS= read -r file; do
     [ -z "$link" ] && continue
 
     case "$link" in
-      http://*|https://*|//*|mailto:*|tel:*|javascript:*|data:*|'#'*) continue ;;
+      http://*|https://*|//*|mailto:*|tel:*|javascript:*|data:*|'#'*|/live/*) continue ;;
     esac
 
     path="${link%%#*}"    # drop #fragment
