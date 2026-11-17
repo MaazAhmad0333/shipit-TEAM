@@ -1,0 +1,52 @@
+
+name: Deploy HTML Website
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          fingerprint: ${{ secrets.VM_HOST_FINGERPRINT }}
+          port: 22
+          script: |
+            set -e
+
+            echo "Starting deployment..."
+
+            cd /var/www/shipit-TEAM
+
+            git fetch origin main
+            git reset --hard origin/main
+
+            echo "Website deployed successfully!"
+
+      - name: Verify Website
+        env:
+          APP_DOMAIN: ${{ secrets.APP_DOMAIN }}
+        run: |
+          set -e
+
+          RESPONSE=$(curl -sS -L -f "https://${APP_DOMAIN}/")
+
+          if [ -n "$RESPONSE" ]; then
+            echo "Website is responding successfully!"
+          else
+            echo "Website deployment verification failed!"
+            exit 1
+          fi
+
