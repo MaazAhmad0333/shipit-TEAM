@@ -100,6 +100,9 @@
         .nav-back { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.25rem; }
         .btn { display: inline-flex; align-items: center; gap: 0.45rem; background-color: var(--text-primary); color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.62rem 1.25rem; border-radius: 9999px; transition: background-color 0.2s ease, transform 0.15s ease; }
         .btn:hover { background-color: var(--cobalt); transform: translateY(-1px); }
+        .btn-linkedin { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.58rem 1.15rem; border-radius: 9999px; background: #0A66C2; color: #FFFFFF; text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: background-color 0.18s ease, transform 0.15s ease; }
+        .btn-linkedin:hover { background: #004182; color: #FFFFFF; transform: translateY(-1px); }
+        .btn-linkedin svg { width: 15px; height: 15px; fill: currentColor; }
         .btn-secondary-outline { background-color: var(--surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
         .btn-secondary-outline:hover { background-color: var(--well); color: var(--text-primary); }
         footer { border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.76); margin-top: auto; padding: 2rem 1.5rem; }
@@ -139,6 +142,10 @@
                         </div>
                     </div>
                     <div class="dossier-badges">
+                        <a href="https://www.linkedin.com/in/dev-muhammad-junaid/" target="_blank" rel="noopener noreferrer" class="btn-linkedin" title="LinkedIn Profile" aria-label="Muhammad Junaid LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6Z"/></svg>
+                            <span>Connect on LinkedIn</span>
+                        </a>
                         <span class="profile-role">Team Lead</span>
                         <span class="pill pill-live mono">&bull; ACTIVE</span>
                     </div>
@@ -248,7 +255,13 @@
 
             <div class="nav-back">
                 <a href="../index.html" class="btn btn-secondary-outline">&larr; Back to Team Roster</a>
-                <a href="/live/status.html" class="btn">View Server Telemetry &rarr;</a>
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <a href="https://www.linkedin.com/in/dev-muhammad-junaid/" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6Z"/></svg>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                    <a href="/live/status.html" class="btn">View Server Telemetry &rarr;</a>
+                </div>
             </div>
         </div>
     </main>

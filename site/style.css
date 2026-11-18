@@ -533,6 +533,39 @@ main {
     color: var(--text-primary);
 }
 
+.card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-linkedin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 9999px;
+    background: #0A66C2;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-linkedin:hover {
+    background: #004182;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn-linkedin svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
 /* Delivery Architecture Pipeline Strip */
 .pipeline-strip {
     background: var(--surface);

@@ -100,6 +100,10 @@
         .card-file { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-muted); }
         .btn { display: inline-flex; align-items: center; gap: 0.45rem; background-color: var(--text-primary); color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.58rem 1.18rem; border-radius: 9999px; transition: background-color 0.2s ease, transform 0.15s ease; }
         .btn:hover { background-color: var(--cobalt); transform: translateY(-1px); }
+        .card-actions { display: inline-flex; align-items: center; gap: 0.45rem; }
+        .btn-linkedin { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.55rem 0.85rem; border-radius: 9999px; background: #0A66C2; color: #FFFFFF; text-decoration: none; font-size: 0.78rem; font-weight: 600; transition: background-color 0.18s ease, transform 0.15s ease; }
+        .btn-linkedin:hover { background: #004182; color: #FFFFFF; transform: translateY(-1px); }
+        .btn-linkedin svg { width: 14px; height: 14px; fill: currentColor; }
         .pipeline-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow-sm); }
         .pipeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
         @media (max-width: 900px) { .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -206,7 +210,13 @@
                     </div>
                     <div class="card-footer">
                         <span class="card-file">members/junaid.html</span>
-                        <a href="members/junaid.html" class="btn">View Profile &rarr;</a>
+                        <div class="card-actions">
+                            <a href="https://www.linkedin.com/in/dev-muhammad-junaid/" target="_blank" rel="noopener noreferrer" class="btn-linkedin" title="LinkedIn Profile" aria-label="Muhammad Junaid LinkedIn">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6Z"/></svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="members/junaid.html" class="btn">View Profile &rarr;</a>
+                        </div>
                     </div>
                 </article>
 
@@ -231,7 +241,13 @@
                     </div>
                     <div class="card-footer">
                         <span class="card-file">members/MaazAhmad.html</span>
-                        <a href="members/MaazAhmad.html" class="btn">View Profile &rarr;</a>
+                        <div class="card-actions">
+                            <a href="https://www.linkedin.com/in/maaz-ahmad-3709241a6/" target="_blank" rel="noopener noreferrer" class="btn-linkedin" title="LinkedIn Profile" aria-label="Maaz Ahmad LinkedIn">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6Z"/></svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="members/MaazAhmad.html" class="btn">View Profile &rarr;</a>
+                        </div>
                     </div>
                 </article>
 
