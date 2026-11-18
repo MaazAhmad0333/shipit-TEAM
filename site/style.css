@@ -414,9 +414,9 @@ main {
 }
 
 .avatar-monogram {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     background: var(--ink);
     color: #FFFFFF;
     display: inline-flex;
@@ -427,6 +427,30 @@ main {
     font-size: 0.9rem;
     letter-spacing: 0.04em;
     flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.avatar-photo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: block;
+}
+
+.dossier-photo {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: block;
 }
 
 .card-badge {
